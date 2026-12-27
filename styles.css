@@ -1477,6 +1477,284 @@ button {
     transition-duration: .01ms !important;
   }
 }
+/* =========================================
+   ZAYTNA PREMIUM UPGRADE
+   Typography + Layout + Animation
+========================================= */
 
+/* 1. الخطوط */
+@import url('https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;500;600;700;800&family=Amiri:wght@400;700&display=swap');
+
+:root {
+  --green: #173d2c;
+  --deep-green: #0d281d;
+  --olive: #a58b48;
+  --cream: #f8f6ef;
+}
+
+/* 2. تحسين الخط والقراءة */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px;
+}
+
+body {
+  font-family: 'Alexandria', sans-serif !important;
+  line-height: 1.9;
+  letter-spacing: 0;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4 {
+  font-family: 'Amiri', serif !important;
+  line-height: 1.35;
+  letter-spacing: 0 !important;
+  text-wrap: balance;
+}
+
+p {
+  line-height: 2;
+  text-wrap: pretty;
+}
+
+/* 3. منع تشويش بداية الموقع */
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 650px;
+}
+
+.hero::before {
+  pointer-events: none;
+  z-index: 0;
+}
+
+.hero > * {
+  position: relative;
+  z-index: 1;
+}
+
+.hero h1 {
+  max-width: 800px;
+  margin-inline: auto;
+  font-size: clamp(2.8rem, 6vw, 5.2rem);
+  line-height: 1.3;
+}
+
+.hero p {
+  max-width: 650px;
+  margin-inline: auto;
+  font-size: 1.05rem;
+}
+
+.hero img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+
+/* 4. تنظيم المسافات */
+section {
+  position: relative;
+  padding-block: clamp(65px, 9vw, 115px);
+}
+
+.container,
+.section-inner {
+  width: min(1180px, calc(100% - 40px));
+  margin-inline: auto;
+}
+
+section h2 {
+  font-size: clamp(2.1rem, 4vw, 3.5rem);
+  margin-bottom: 22px;
+}
+
+section .section-heading {
+  max-width: 760px;
+  margin-inline: auto;
+  text-align: center;
+}
+
+/* 5. الصور */
+img {
+  max-width: 100%;
+}
+
+.photo-mosaic img,
+.mosaic img,
+.product-photo img {
+  transition: transform .8s cubic-bezier(.2,.7,.2,1),
+              filter .5s ease;
+}
+
+.photo-mosaic figure,
+.mosaic figure {
+  overflow: hidden;
+  border-radius: 18px;
+}
+
+.photo-mosaic figure:hover img,
+.mosaic figure:hover img,
+.product-photo:hover img {
+  transform: scale(1.055);
+}
+
+/* 6. كروت المنتجات */
+.product-card,
+.product-item {
+  transition: transform .4s ease, box-shadow .4s ease;
+}
+
+.product-card:hover,
+.product-item:hover {
+  transform: translateY(-9px);
+  box-shadow: 0 22px 55px rgba(20, 48, 32, .13);
+}
+
+/* 7. الأزرار */
+button,
+.btn,
+a.btn,
+[data-open-checkout] {
+  transition: transform .3s ease,
+              box-shadow .3s ease,
+              background-color .3s ease;
+}
+
+button:hover,
+.btn:hover,
+a.btn:hover,
+[data-open-checkout]:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 25px rgba(17, 54, 36, .16);
+}
+
+button:active,
+.btn:active {
+  transform: scale(.97);
+}
+
+/* 8. ظهور العناصر أثناء التمرير */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity .8s ease, transform .8s ease;
+}
+
+.reveal.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* 9. حركة ناعمة للعناوين */
+.hero h1 {
+  animation: heroTitle .9s ease both;
+}
+
+.hero p {
+  animation: heroText 1s .15s ease both;
+}
+
+.hero .btn,
+.hero button {
+  animation: heroText 1s .3s ease both;
+}
+
+@keyframes heroTitle {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+    filter: blur(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+@keyframes heroText {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 10. تحسين القوائم */
+.nav a {
+  transition: color .25s ease, opacity .25s ease;
+}
+
+.nav a:hover {
+  color: var(--olive);
+}
+
+/* 11. تحسين النموذج */
+input,
+select,
+textarea {
+  font-family: 'Alexandria', sans-serif !important;
+  line-height: 1.8;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--olive);
+  box-shadow: 0 0 0 4px rgba(165, 139, 72, .12);
+}
+
+/* 12. تحسين الهاتف */
+@media (max-width: 768px) {
+  body {
+    font-size: 14px;
+  }
+
+  .hero {
+    min-height: 570px;
+  }
+
+  .hero h1 {
+    font-size: clamp(2.3rem, 10vw, 3.5rem);
+  }
+
+  section {
+    padding-block: 65px;
+  }
+
+  .container,
+  .section-inner {
+    width: calc(100% - 30px);
+  }
+
+  .product-grid {
+    gap: 22px;
+  }
+
+  .photo-mosaic,
+  .mosaic {
+    gap: 10px;
+  }
+}
+
+/* 13. احترام إعداد تقليل الحركة */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
 
  
