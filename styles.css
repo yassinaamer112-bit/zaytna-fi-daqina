@@ -1,4 +1,4 @@
-
+@import url('https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;500;600;700;800&family=Amiri:wght@400;700&display=swap');
 /* =====================================================
    ZAYTNA FI DAQI'NA
    PREMIUM OLIVE OIL BRAND
@@ -1757,4 +1757,153 @@ textarea:focus {
   }
 }
 
- 
+ /* ==================================
+   ZAYTNA - HERO & FONT FIX
+================================== */
+
+/* الخطوط */
+body,
+button,
+input,
+textarea,
+select {
+    font-family: 'Alexandria', sans-serif !important;
+}
+
+h1, h2, h3, h4 {
+    font-family: 'Amiri', serif !important;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+/* إزالة التشويش من بداية الموقع */
+.hero,
+.hero * {
+    filter: none;
+}
+
+.hero::before,
+.hero::after {
+    filter: none !important;
+    backdrop-filter: none !important;
+}
+
+/* إلغاء ضبابية الظهور */
+.hero h1,
+.hero p,
+.hero img,
+.hero button,
+.hero a {
+    filter: none !important;
+    animation: none !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+
+/* منع اختفاء عناصر reveal */
+.reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+}
+
+/* ترتيب بداية الموقع */
+.hero {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+.hero h1 {
+    font-size: clamp(38px, 7vw, 76px);
+    max-width: 850px;
+    margin-inline: auto;
+    text-wrap: balance;
+}
+
+.hero p {
+    max-width: 650px;
+    margin-inline: auto;
+    font-size: 16px;
+    line-height: 2.2;
+}
+
+/* ضبط المسافات */
+section {
+    scroll-margin-top: 90px;
+}
+
+.story,
+.story-section {
+    padding-top: 65px;
+    padding-bottom: 75px;
+}
+
+/* تحسين الصور */
+img {
+    display: block;
+    max-width: 100%;
+}
+
+.hero img {
+    object-fit: cover;
+}
+
+/* تحسين شكل النصوص */
+p {
+    line-height: 2.1;
+    font-weight: 400;
+}
+
+a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* أنيميشن هادئ للكروت */
+.product-card,
+.product-item,
+.photo-mosaic figure,
+.mosaic figure {
+    transition: transform .45s ease,
+                box-shadow .45s ease;
+}
+
+.product-card:hover,
+.product-item:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 18px 40px rgba(15, 45, 30, .12);
+}
+
+/* أنيميشن الصور */
+.photo-mosaic img,
+.mosaic img {
+    transition: transform .7s ease;
+}
+
+.photo-mosaic figure:hover img,
+.mosaic figure:hover img {
+    transform: scale(1.04);
+}
+
+/* تحسين الهاتف */
+@media (max-width: 768px) {
+    body {
+        font-size: 14px;
+    }
+
+    .hero h1 {
+        font-size: clamp(35px, 9vw, 48px);
+        line-height: 1.5;
+    }
+
+    .hero p {
+        font-size: 14px;
+        line-height: 2.1;
+    }
+
+    .story,
+    .story-section {
+        padding-top: 45px;
+        padding-bottom: 55px;
+    }
+}
