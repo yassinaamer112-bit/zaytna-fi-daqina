@@ -4,1057 +4,416 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#17291e">
-  <meta name="description" content="زيتنا في دقيقنا — زيت زيتون من أرض الفيروز إلى مائدتك.">
-  <title>زيتنا في دقيقنا | حكاية من أرض الفيروز</title>
+  <meta name="theme-color" content="#f7f5ed">
+  <meta name="description" content="زيتنا في دقيقنا - زيت زيتون بكر من أرض الفيروز إلى مائدتك.">
+  <title>زيتنا في دقيقنا | من أرض الفيروز إلى مائدتك</title>
 
-  <!-- Arabic typography -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Tajawal:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;500;600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="styles.css">
-
-  <!-- Refined brand colors and typography -->
-  <style>
-    :root {
-      --green: #172b20;
-      --green-light: #294533;
-      --green-soft: #526b4a;
-      --gold: #b79a5d;
-      --gold-light: #ddc995;
-      --cream: #f8f5ec;
-      --cream-dark: #eae4d5;
-      --white: #fffefa;
-      --text: #29372b;
-      --muted: #777969;
-    }
-
-    body {
-      font-family: 'Tajawal', sans-serif;
-      background: var(--cream);
-      color: var(--text);
-    }
-
-    h1, h2, h3,
-    .brand strong,
-    .product-info h3 {
-      font-family: 'Amiri', serif;
-    }
-
-    .hero h1 {
-      font-size: clamp(52px, 6vw, 88px);
-      letter-spacing: -.5px;
-    }
-
-    .section-kicker {
-      letter-spacing: 1.5px;
-      font-weight: 600;
-    }
-
-    .product-photo {
-      background:
-        radial-gradient(circle at 50% 45%, #fffefa 0%, #eee7d8 75%, #e5ddca 100%);
-    }
-
-    .product-card {
-      border-radius: 5px;
-    }
-
-    .product-photo img {
-      object-fit: contain;
-    }
-
-    .mosaic figure {
-      border-radius: 3px;
-    }
-
-    .button {
-      font-family: 'Tajawal', sans-serif;
-      font-weight: 700;
-    }
-
-    .nav > a,
-    .nav-cta {
-      font-family: 'Tajawal', sans-serif;
-    }
-
-    .section-heading h2,
-    .story h2,
-    .promise h2,
-    .journey h2,
-    .faq h2 {
-      letter-spacing: -.3px;
-    }
-
-    @media (max-width: 700px) {
-      .hero h1 {
-        font-size: 49px;
-      }
-    }
-  </style>
+  <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-  <!-- ANNOUNCEMENT -->
+  <!-- Announcement -->
   <div class="announcement">
-    <span>✦</span>
-    من أرض الفيروز إلى مائدتك
-    <span>✦</span>
-    اطلب مباشرة عبر واتساب
+    <span>من أرض الفيروز إلى مائدتك</span>
+    <span class="announcement-dot"></span>
+    <span>جودة تبدأ من الطبيعة</span>
   </div>
 
-  <!-- HEADER -->
-  <header class="site-header">
-
-    <a class="brand" href="#home" aria-label="زيتنا في دقيقنا">
+  <!-- Navigation -->
+  <header class="navbar" id="top">
+    <a href="#top" class="brand">
       <span class="brand-mark">ز</span>
-      <span>
+      <span class="brand-name">
         <strong>زيتنا في دقيقنا</strong>
         <small>ZAYTNA FI DAQI'NA</small>
       </span>
     </a>
 
-    <button class="menu-toggle" aria-label="فتح القائمة" aria-expanded="false">
-      ☰
-    </button>
-
-    <nav class="nav">
+    <nav class="nav-links">
       <a href="#story">حكايتنا</a>
-      <a href="#gallery">عالم الزيتون</a>
       <a href="#products">منتجاتنا</a>
-      <a href="#journey">رحلة الزيت</a>
-      <a href="#faq">الأسئلة الشائعة</a>
-      <button class="nav-cta" data-open-checkout data-product="one">
-        اطلب الآن <span>↙</span>
-      </button>
+      <a href="#quality">جودتنا</a>
+      <a href="#order">اطلب الآن</a>
     </nav>
 
+    <a href="#order" class="nav-cta">
+      اطلب زيتك <span>↗</span>
+    </a>
+
+    <button class="menu-toggle" id="menuToggle" aria-label="فتح القائمة">
+      <span></span><span></span>
+    </button>
   </header>
 
+  <!-- Hero -->
   <main>
 
-    <!-- HERO -->
-    <section class="hero" id="home">
-
-      <div class="hero-photo"></div>
-      <div class="hero-shade"></div>
-
-      <div class="hero-copy">
-
+    <section class="hero">
+      <div class="hero-content">
         <div class="eyebrow">
-          <i></i>
-          حكاية مصرية من أرض الفيروز
+          <span class="eyebrow-line"></span>
+          <span>طبيعة أصيلة · جودة تستحقها</span>
         </div>
 
         <h1>
-          من أرض الفيروز...
-          <br>
-          <em>إلى مائدتك.</em>
+          من خير<br>
+          <span>الأرض،</span><br>
+          إلى قلب بيتك.
         </h1>
 
-        <p class="hero-lead">
-          هناك حكايات تبدأ من الأرض، وتحملها الطبيعة
-          حتى تصل إلى مائدتك.
-          اكتشف عالم زيت الزيتون مع «زيتنا في دقيقنا».
+        <p class="hero-description">
+          لأن التفاصيل الصغيرة تصنع الفرق الكبير،
+          اخترنا لك زيت زيتون بكر يجمع بين أصالة الطبيعة
+          وروعة المذاق.
         </p>
 
         <div class="hero-actions">
-          <a class="button button-gold" href="#products">
-            اكتشف منتجاتنا <span>↙</span>
+          <a href="#products" class="primary-btn">
+            اكتشف منتجاتنا <span>↗</span>
           </a>
-
-          <a class="text-link" href="#story">
-            اكتشف حكايتنا ←
-          </a>
+          <a href="#story" class="text-link">اكتشف حكايتنا ↓</a>
         </div>
 
-        <div class="hero-note">
-          <span class="note-line"></span>
-          طبيعة • نقاء • أصالة
+        <div class="hero-bottom">
+          <div class="hero-note">
+            <span class="note-icon">✳</span>
+            <span>من أرض الفيروز<br>إلى مائدتك</span>
+          </div>
+          <span class="hero-index">01 — 04</span>
         </div>
-
       </div>
 
-      <div class="hero-product">
+      <div class="hero-visual">
         <img
-          src="https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?auto=format&fit=crop&w=1100&q=90"
-          alt="زجاجة زيت زيتون مع الزيتون"
+          class="hero-image"
+          src="https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?auto=format&fit=crop&w=1500&q=90"
+          alt="زيت زيتون ذهبي فاخر"
+          fetchpriority="high"
         >
-        <div class="photo-stamp">PURE<br>OLIVE OIL</div>
-        <span class="photo-caption">FROM NATURE TO YOUR TABLE</span>
-      </div>
+        <div class="hero-image-overlay"></div>
 
-      <div class="hero-bottom">
-        <span>01 / 06</span>
-        <span>SCROLL TO DISCOVER ↓</span>
-      </div>
-
-    </section>
-
-    <!-- BRAND STORY -->
-    <section class="story section-pad" id="story">
-
-      <div class="section-kicker">01 — حكايتنا</div>
-
-      <div class="story-grid">
-
-        <h2>
-          الأرض تحكي،
-          <br>
-          <em>والزيت يحمل الحكاية.</em>
-        </h2>
-
-        <div>
-          <p>
-            من أرض الفيروز تبدأ حكاية «زيتنا في دقيقنا».
-            علامة مصرية تحتفي بزيت الزيتون وببساطة
-            المذاق الأصيل.
-          </p>
-
-          <p>
-            نؤمن أن المنتج الجيد لا يحتاج إلى مبالغة،
-            بل يحتاج إلى اهتمام بالتفاصيل ووضوح في
-            المصدر وتجربة شراء سهلة.
-          </p>
-
-          <a class="under-link" href="#gallery">
-            اكتشف عالمنا <span>↙</span>
-          </a>
+        <div class="hero-image-caption">
+          <span>THE ART OF OLIVE OIL</span>
+          <span>01 / NATURE</span>
         </div>
 
-      </div>
-
-    </section>
-
-    <!-- VISUAL GALLERY -->
-    <section class="photo-mosaic section-pad" id="gallery">
-
-      <div class="section-heading">
-        <div>
-          <div class="section-kicker">02 — عالم الزيتون</div>
-          <h2>
-            جمال الطبيعة،
-            <br>
-            <em>في كل تفصيلة.</em>
-          </h2>
+        <div class="floating-label">
+          <span class="label-star">✳</span>
+          <span>PURE<br>ESSENCE</span>
         </div>
 
-        <p>
-          من أشجار الزيتون إلى المائدة،
-          استمتع بتفاصيل الطبيعة التي تلهم حكايتنا.
-        </p>
+        <div class="hero-side-text">AUTHENTIC · NATURAL · ELEGANT</div>
       </div>
-
-      <div class="mosaic">
-
-        <figure class="mosaic-large">
-          <img loading="lazy"
-            src="https://images.unsplash.com/photo-1518843875459-f738682238a6?auto=format&fit=crop&w=1300&q=90"
-            alt="أشجار زيتون في الطبيعة">
-          <figcaption>أشجار الزيتون — بداية الحكاية</figcaption>
-        </figure>
-
-        <figure>
-          <img loading="lazy"
-            src="https://images.unsplash.com/photo-1501004318641-b39e6451bec6?auto=format&fit=crop&w=900&q=85"
-            alt="أوراق النباتات الخضراء">
-          <figcaption>الطبيعة — مصدر الإلهام</figcaption>
-        </figure>
-
-        <figure>
-          <img loading="lazy"
-            src="https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?auto=format&fit=crop&w=900&q=85"
-            alt="زيت الزيتون في زجاجة">
-          <figcaption>الزيت — خلاصة الحكاية</figcaption>
-        </figure>
-
-        <figure>
-          <img loading="lazy"
-            src="https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=900&q=85"
-            alt="ضوء الشمس فوق الأرض">
-          <figcaption>الأرض — أصل الحكاية</figcaption>
-        </figure>
-
-        <figure>
-          <img loading="lazy"
-            src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=900&q=85"
-            alt="مائدة طعام">
-          <figcaption>المائدة — لحظات تجمعنا</figcaption>
-        </figure>
-
-        <figure>
-          <img loading="lazy"
-            src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?auto=format&fit=crop&w=900&q=85"
-            alt="طعام طازج ومكونات طبيعية">
-          <figcaption>المذاق — متعة التفاصيل</figcaption>
-        </figure>
-
-        <figure>
-          <img loading="lazy"
-            src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=900&q=85"
-            alt="سلطة طازجة">
-          <figcaption>كل يوم — مذاق طبيعي</figcaption>
-        </figure>
-
-      </div>
-
     </section>
 
-    <!-- BRAND VALUES -->
-    <section class="promise section-pad">
+    <!-- Intro strip -->
+    <section class="intro-strip">
+      <div class="intro-number">01</div>
+      <p>
+        مش مجرد زيت زيتون...<br>
+        <strong>دي حكاية طبيعة وأصالة.</strong>
+      </p>
+      <div class="intro-decoration">زيتنا في دقيقنا</div>
+    </section>
 
-      <div class="section-kicker">03 — وعدنا</div>
-
-      <h2>
-        البساطة في التفاصيل،
-        <br>
-        <em>والاهتمام في كل خطوة.</em>
-      </h2>
-
-      <div class="promise-grid">
-
-        <article>
-          <b>01</b>
+    <!-- Story -->
+    <section class="story section-padding" id="story">
+      <div class="story-image-wrap">
+        <img
+          src="https://images.unsplash.com/photo-1504545102780-26774c1bb073?auto=format&fit=crop&w=1200&q=85"
+          alt="أشجار الزيتون والطبيعة"
+          loading="lazy"
+        >
+        <div class="image-stamp">
+          <span>ROOTED IN</span>
+          <strong>NATURE</strong>
           <span>✳</span>
-          <h3>زيت زيتون بكر طبيعي</h3>
-          <p>
-            منتجنا كما نحب أن نقدمه:
-            زيت زيتون بكر طبيعي 100%.
-          </p>
-        </article>
-
-        <article>
-          <b>02</b>
-          <span>◌</span>
-          <h3>العصر على البارد</h3>
-          <p>
-            نهتم بطريقة العصر باعتبارها
-            جزءًا من حكاية المنتج.
-          </p>
-        </article>
-
-        <article>
-          <b>03</b>
-          <span>⌁</span>
-          <h3>من أرض الفيروز</h3>
-          <p>
-            نعتز بجذورنا المصرية
-            وبمصدرنا من أرض الفيروز.
-          </p>
-        </article>
-
-        <article>
-          <b>04</b>
-          <span>◇</span>
-          <h3>لكل مائدة</h3>
-          <p>
-            اختيار يرافق مائدتك
-            في مختلف الاستخدامات اليومية.
-          </p>
-        </article>
-
-      </div>
-    </section>
-
-    <!-- OLIVE JOURNEY -->
-    <section class="journey" id="journey">
-
-      <div class="journey-image">
-        <img loading="lazy"
-          src="https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=1200&q=85"
-          alt="مناظر طبيعية وأشجار">
-
-        <span>THE OLIVE JOURNEY</span>
-      </div>
-
-      <div class="journey-copy">
-
-        <div class="section-kicker">04 — رحلة الزيت</div>
-
-        <h2>
-          من الأرض،
-          <br>
-          <em>إلى مائدتك.</em>
-        </h2>
-
-        <div class="steps">
-
-          <div>
-            <b>01</b>
-            <span>
-              <strong>الأرض</strong>
-              <small>تبدأ الحكاية من مزارع الزيتون.</small>
-            </span>
-          </div>
-
-          <div>
-            <b>02</b>
-            <span>
-              <strong>العناية</strong>
-              <small>اهتمام بالتفاصيل وطريقة العصر.</small>
-            </span>
-          </div>
-
-          <div>
-            <b>03</b>
-            <span>
-              <strong>مائدتك</strong>
-              <small>زيتنا يصل إليك لتشاركه مع من تحب.</small>
-            </span>
-          </div>
-
         </div>
       </div>
 
+      <div class="story-content">
+        <div class="section-kicker">OUR STORY / 01</div>
+        <h2>
+          حكاية تبدأ<br>
+          من <em>الأرض.</em>
+        </h2>
+        <p>
+          نؤمن أن أجمل ما تقدمه لنا الطبيعة هو ما يصل إلينا
+          ببساطته وأصالته. ومن هنا جاءت حكاية زيتنا في دقيقنا،
+          لنقدم لك تجربة زيت زيتون تستحق أن تكون جزءاً من مائدتك.
+        </p>
+        <a href="#products" class="underlined-link">
+          تعرف على منتجاتنا <span>↗</span>
+        </a>
+      </div>
     </section>
 
-    <!-- PRODUCTS -->
-    <section class="products section-pad" id="products">
+    <!-- Visual banner -->
+    <section class="visual-banner">
+      <img
+        src="https://images.unsplash.com/photo-1516069677018-378515003435?auto=format&fit=crop&w=1800&q=90"
+        alt="ثمار الزيتون الطبيعية"
+        loading="lazy"
+      >
+      <div class="visual-banner-content">
+        <span>THE BEAUTY OF SIMPLICITY</span>
+        <h2>الطبيعة...<br>كما يجب أن تكون.</h2>
+        <span class="banner-bottom">PURE NATURE · PURE EXPERIENCE</span>
+      </div>
+    </section>
 
+    <!-- Products -->
+    <section class="products section-padding" id="products">
       <div class="section-heading">
         <div>
-          <div class="section-kicker">05 — اختياراتنا</div>
-          <h2>
-            اختر عبوتك،
-            <br>
-            <em>واستمتع بحكاية الزيت.</em>
-          </h2>
+          <div class="section-kicker">OUR COLLECTION / 02</div>
+          <h2>اختيارك <em>الأصيل.</em></h2>
+          <p>اختار الكمية المناسبة ليك واستمتع بتجربة مختلفة.</p>
         </div>
-
-        <p>
-          حجم يناسب احتياجك وعرض يوفر لك أكثر.
-          اختر المنتج وأرسل طلبك بسهولة.
-        </p>
+        <span class="collection-number">COLLECTION 2026</span>
       </div>
 
       <div class="product-grid">
 
-        <!-- ONE KILO -->
         <article class="product-card">
-
-          <div class="product-photo">
-
+          <div class="product-image">
             <img
+              src="https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?auto=format&fit=crop&w=900&q=85"
+              alt="زيت زيتون بكر"
               loading="lazy"
-              src="https://olivalis.com/cdn/shop/articles/Hakiki_Zeytinyagi_Bozulur_mu_Tazelik_Raf_Omru_ve_Bozulma_Belirtileri_1200x1200.png?v=1763319210"
-              alt="صورة توضيحية لعبوة زيت زيتون">
-
-            <span class="product-tag">اختيارك اليومي</span>
-            <span class="product-index">01 / PURE</span>
-
-          </div>
-
-          <div class="product-info">
-
-            <div>
-              <small>زيت زيتون بكر طبيعي</small>
-              <h3>عبوة 1 كيلو</h3>
-            </div>
-
-            <strong class="price">
-              450
-              <small>جنيه مصري</small>
-            </strong>
-
-            <button
-              class="button button-dark order-button"
-              data-open-checkout
-              data-product="one">
-              اطلب هذه العبوة <span>↙</span>
-            </button>
-
-          </div>
-
-        </article>
-
-        <!-- TWO KILO -->
-        <article class="product-card featured">
-
-          <div class="product-photo">
-
-            <img
-              loading="lazy"
-              src="https://www.alifermante.com/cdn/shop/files/alifermante-sizma-zeytin-yagi-gercek-zeytin-yagi-kilis-zeytini-yagi_7.webp?v=1774021634"
-              alt="صورة توضيحية لعبوة زيت زيتون">
-
-            <span class="product-tag">عرض التوفير الأفضل</span>
-            <span class="product-index">02 / VALUE</span>
-
-          </div>
-
-          <div class="product-info">
-
-            <div>
-              <small>زيت زيتون بكر طبيعي</small>
-              <h3>عرض 2 كيلو</h3>
-            </div>
-
-            <strong class="price sale">
-              850
-              <small>جنيه مصري</small>
-              <del>900 جنيه</del>
-            </strong>
-
-            <p class="saving">وفّر 50 جنيهًا مع العرض</p>
-
-            <button
-              class="button button-dark order-button"
-              data-open-checkout
-              data-product="two">
-              اطلب العرض الآن <span>↙</span>
-            </button>
-
-          </div>
-
-        </article>
-
-      </div>
-
-      <p class="order-footnote">
-        يتم تأكيد تفاصيل الطلب والتوصيل عبر واتساب.
-      </p>
-
-    </section>
-
-    <!-- FOOD SCENE -->
-    <section class="table-scene">
-
-      <img loading="lazy"
-        src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?auto=format&fit=crop&w=1800&q=85"
-        alt="مكونات طعام طازجة">
-
-      <div>
-        <span>MADE FOR YOUR TABLE</span>
-
-        <h2>
-          كل قطرة،
-          <br>
-          <em>لها حكاية.</em>
-        </h2>
-
-        <a class="button button-gold" href="#products">
-          اختر عبوتك ↙
-        </a>
-      </div>
-
-    </section>
-
-    <!-- FAQ -->
-    <section class="faq section-pad" id="faq">
-
-      <div>
-        <div class="section-kicker">06 — الأسئلة الشائعة</div>
-
-        <h2>
-          كل ما تريد،
-          <br>
-          <em>معرفته.</em>
-        </h2>
-
-        <p>إجابات واضحة قبل أن تطلب.</p>
-      </div>
-
-      <div class="faq-list">
-
-        <details>
-          <summary>ما نوع الزيت؟ <span>＋</span></summary>
-          <p>
-            زيت زيتون بكر طبيعي 100%،
-            وفق وصف المنتج المقدم من العلامة التجارية.
-          </p>
-        </details>
-
-        <details>
-          <summary>هل الزيت معصور على البارد؟ <span>＋</span></summary>
-          <p>المنتج موصوف بأنه معصور على البارد.</p>
-        </details>
-
-        <details>
-          <summary>ما الأحجام والأسعار المتاحة؟ <span>＋</span></summary>
-          <p>
-            عبوة 1 كيلو بسعر 450 جنيهًا،
-            وعرض 2 كيلو بسعر 850 جنيهًا بدلًا من 900 جنيه.
-          </p>
-        </details>
-
-        <details>
-          <summary>كيف يمكنني الطلب؟ <span>＋</span></summary>
-          <p>
-            اختر العبوة، املأ بيانات التوصيل،
-            ثم أرسل تفاصيل الطلب عبر واتساب.
-          </p>
-        </details>
-
-        <details>
-          <summary>كيف أتواصل معكم؟ <span>＋</span></summary>
-          <p>
-            يمكنك التواصل مباشرة عبر واتساب
-            على الرقم 01011744305.
-          </p>
-        </details>
-
-      </div>
-
-    </section>
-
-  </main>
-
-  <!-- FOOTER -->
-  <footer class="footer">
-
-    <div class="footer-main">
-
-      <a class="brand footer-brand" href="#home">
-        <span class="brand-mark">ز</span>
-        <span>
-          <strong>زيتنا في دقيقنا</strong>
-          <small>ZAYTNA FI DAQI'NA</small>
-        </span>
-      </a>
-
-      <p>
-        من أرض الفيروز إلى مائدتك.
-        حكاية زيت زيتون بطابع مصري أصيل.
-      </p>
-
-      <a class="footer-wa"
-        href="https://wa.me/201011744305"
-        target="_blank"
-        rel="noopener">
-        تواصل عبر واتساب ↗
-      </a>
-
-    </div>
-
-    <div class="footer-bottom">
-      <span>
-        © <span id="year"></span>
-        زيتنا في دقيقنا. جميع الحقوق محفوظة.
-      </span>
-
-      <span>صُنع بعناية في مصر</span>
-      <span>01011744305</span>
-    </div>
-
-  </footer>
-
-  <!-- WHATSAPP FLOAT -->
-  <a class="whatsapp-float"
-    href="https://wa.me/201011744305"
-    target="_blank"
-    rel="noopener"
-    aria-label="تواصل عبر واتساب">
-    W
-  </a>
-
-  <!-- CHECKOUT MODAL -->
-  <div class="modal" id="checkoutModal" aria-hidden="true">
-
-    <div class="modal-backdrop" data-close-checkout></div>
-
-    <section
-      class="checkout-panel"
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="checkoutTitle">
-
-      <button
-        class="modal-close"
-        type="button"
-        data-close-checkout
-        aria-label="إغلاق">
-        ×
-      </button>
-
-      <div class="section-kicker">إتمام الطلب</div>
-
-      <h2 id="checkoutTitle">طلبك على بُعد خطوة.</h2>
-
-      <p class="checkout-intro">
-        اكتب بيانات التوصيل، وسنجهز لك رسالة طلب واضحة لإرسالها عبر واتساب.
-      </p>
-
-      <form id="checkoutForm">
-
-        <div class="form-grid">
-
-          <label>
-            الاسم بالكامل
-            <input
-              name="customerName"
-              autocomplete="name"
-              required
-              maxlength="80"
-              placeholder="اكتب اسمك">
-          </label>
-
-          <label>
-            رقم الموبايل
-            <input
-              name="customerPhone"
-              type="tel"
-              inputmode="numeric"
-              autocomplete="tel"
-              required
-              pattern="01[0-2,5][0-9]{8}"
-              placeholder="01xxxxxxxxx">
-          </label>
-
-          <label>
-            المحافظة
-            <input
-              name="governorate"
-              required
-              placeholder="مثال: شمال سيناء">
-          </label>
-
-          <label>
-            المدينة / المركز
-            <input
-              name="city"
-              required
-              placeholder="المدينة أو المركز">
-          </label>
-
-          <label class="full">
-            العنوان بالتفصيل
-            <input
-              name="address"
-              required
-              maxlength="180"
-              placeholder="الشارع، رقم المنزل، وأقرب علامة مميزة">
-          </label>
-
-          <label>
-            العبوة
-            <select name="product" id="checkoutProduct">
-              <option value="one">1 كيلو — 450 جنيه</option>
-              <option value="two">2 كيلو — 850 جنيه بدلًا من 900</option>
-            </select>
-          </label>
-
-          <label>
-            عدد العبوات
-            <input
-              name="quantity"
-              id="quantity"
-              type="number"
-              min="1"
-              max="20"
-              value="1"
-              required>
-          </label>
-
-          <label class="full">
-            ملاحظات إضافية <small>(اختياري)</small>
-            <textarea
-              name="notes"
-              rows="2"
-              maxlength="250"
-              placeholder="أي تفاصيل تساعد في التوصيل"></textarea>
-          </label>
-
-        </div>
-
-        <div class="order-total">
-          <span>إجمالي الطلب</span>
-          <strong id="totalPrice">450 جنيه</strong>
-        </div>
-
-        <button class="button button-gold submit-order" type="submit">
-          إرسال الطلب عبر واتساب <span>↙</span>
-        </button>
-
-        <p class="privacy-note">
-          ستفتح واتساب برسالة جاهزة.
-          يجب الضغط على «إرسال» داخل واتساب حتى يصل الطلب إلينا.
-        </p>
-
-        <p class="form-error" id="formError" role="alert"></p>
-
-      </form>
-
-    </section>
-  </div>
-
-  <script src="script.js"></script>
-
-</body>
-</html>
-   </strong>
-
-            <p class="saving">وفّر 50 جنيهًا مع العرض</p>
-
-            <button
-              class="button button-dark order-button"
-              data-open-checkout
-              data-product="two"
             >
-              اطلب العرض الآن <span>↙</span>
-            </button>
+            <span class="product-tag">اختيارك اليومي</span>
+            <span class="product-index">01</span>
           </div>
+
+          <div class="product-info">
+            <div>
+              <span class="product-type">EXTRA VIRGIN OLIVE OIL</span>
+              <h3>العبوة الأساسية</h3>
+              <p>زيت زيتون بكر · 1 كيلو</p>
+            </div>
+            <div class="product-price">450 <small>جنيه</small></div>
+          </div>
+
+          <button class="product-button" data-product="1">
+            اطلب 1 كيلو <span>↗</span>
+          </button>
+        </article>
+
+        <article class="product-card featured-product">
+          <div class="product-image">
+            <img
+              src="https://images.unsplash.com/photo-1534483509719-3feaee7c30da?auto=format&fit=crop&w=900&q=85"
+              alt="منتجات زيت الزيتون"
+              loading="lazy"
+            >
+            <span class="product-tag offer-tag">عرض مميز</span>
+            <span class="product-index">02</span>
+          </div>
+
+          <div class="product-info">
+            <div>
+              <span class="product-type">THE SPECIAL OFFER</span>
+              <h3>عرض العائلة</h3>
+              <p>زيت زيتون بكر · 2 كيلو</p>
+            </div>
+            <div class="product-price">
+              850 <small>جنيه</small>
+            </div>
+          </div>
+
+          <button class="product-button" data-product="2">
+            اطلب 2 كيلو <span>↗</span>
+          </button>
         </article>
 
       </div>
-
-      <p class="order-footnote">
-        يتم تأكيد تفاصيل الطلب والتوصيل عبر واتساب.
-      </p>
     </section>
 
-    <!-- TABLE SCENE -->
-    <section class="table-scene">
-      <img loading="lazy"
-        src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=1800&q=85"
-        alt="مائدة طعام">
+    <!-- Quality -->
+    <section class="quality-section" id="quality">
+      <div class="quality-image">
+        <img
+          src="https://images.unsplash.com/photo-1471193945509-9ad0617afabf?auto=format&fit=crop&w=1400&q=85"
+          alt="الطبيعة والزراعة"
+          loading="lazy"
+        >
+      </div>
 
-      <div>
-        <span>MADE FOR YOUR TABLE</span>
-        <h2>
-          كل قطرة
-          <br>
-          <em>لها حكاية.</em>
-        </h2>
-        <a class="button button-gold" href="#products">اختر عبوتك ↙</a>
+      <div class="quality-content">
+        <div class="section-kicker">A PROMISE OF QUALITY / 03</div>
+        <h2>البساطة سر<br><em>التميّز.</em></h2>
+        <p>
+          نريد أن تكون كل تجربة مع منتجاتنا تجربة مميزة،
+          بداية من اختيارك وحتى وصول طلبك إلى باب بيتك.
+        </p>
+
+        <div class="quality-points">
+          <div class="quality-point">
+            <span>01</span>
+            <div>
+              <strong>اهتمام بالتفاصيل</strong>
+              <small>كل تفصيلة لها قيمتها.</small>
+            </div>
+          </div>
+
+          <div class="quality-point">
+            <span>02</span>
+            <div>
+              <strong>تجربة شراء بسيطة</strong>
+              <small>اطلب بسهولة ومن غير تعقيد.</small>
+            </div>
+          </div>
+
+          <div class="quality-point">
+            <span>03</span>
+            <div>
+              <strong>من أرض الفيروز</strong>
+              <small>هوية مستوحاة من الطبيعة المصرية.</small>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- FAQ -->
-    <section class="faq section-pad" id="faq">
-      <div>
-        <div class="section-kicker">06 — أسئلة شائعة</div>
-        <h2>
-          كل ما تريد
-          <br>
-          <em>معرفته.</em>
-        </h2>
-        <p>إجابات واضحة قبل أن تطلب.</p>
+    <!-- Order -->
+    <section class="order-section section-padding" id="order">
+      <div class="order-intro">
+        <div class="section-kicker">YOUR ORDER / 04</div>
+        <h2>خلي الخير<br><em>يوصل لبيتك.</em></h2>
+        <p>
+          خطوتك بسيطة. املأ بياناتك وسنتواصل معك
+          لتأكيد تفاصيل طلبك.
+        </p>
+
+        <div class="order-side-note">
+          <span>✳</span>
+          <strong>زيتنا في دقيقنا</strong>
+          <small>من أرض الفيروز إلى مائدتك</small>
+        </div>
       </div>
 
-      <div class="faq-list">
+      <form class="order-form" id="orderForm">
+        <div class="form-heading">
+          <span>ORDER DETAILS</span>
+          <span>01 — 04</span>
+        </div>
 
-        <details>
-          <summary>ما نوع الزيت؟ <span>＋</span></summary>
-          <p>زيت زيتون بكر طبيعي 100%، وفق وصف المنتج المقدم من العلامة التجارية.</p>
-        </details>
+        <div class="form-group">
+          <label for="customerName">الاسم بالكامل</label>
+          <input
+            type="text"
+            id="customerName"
+            placeholder="اكتب اسمك بالكامل"
+            required
+          >
+        </div>
 
-        <details>
-          <summary>هل الزيت معصور على البارد؟ <span>＋</span></summary>
-          <p>المنتج موصوف بأنه معصور على البارد.</p>
-        </details>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="customerPhone">رقم الهاتف</label>
+            <input
+              type="tel"
+              id="customerPhone"
+              placeholder="01xxxxxxxxx"
+              required
+              inputmode="tel"
+            >
+          </div>
 
-        <details>
-          <summary>ما الأحجام والأسعار المتاحة؟ <span>＋</span></summary>
-          <p>عبوة 1 كيلو بسعر 450 جنيهًا، وعرض 2 كيلو بسعر 850 جنيهًا بدلًا من 900 جنيه.</p>
-        </details>
+          <div class="form-group">
+            <label for="customerCity">المحافظة</label>
+            <input
+              type="text"
+              id="customerCity"
+              placeholder="محافظتك"
+              required
+            >
+          </div>
+        </div>
 
-        <details>
-          <summary>كيف يمكنني الطلب؟ <span>＋</span></summary>
-          <p>اختر العبوة، املأ بياناتك، ثم أرسل تفاصيل الطلب عبر واتساب.</p>
-        </details>
+        <div class="form-group">
+          <label for="customerAddress">العنوان بالتفصيل</label>
+          <input
+            type="text"
+            id="customerAddress"
+            placeholder="المنطقة والشارع ورقم المنزل"
+            required
+          >
+        </div>
 
-        <details>
-          <summary>كيف أتواصل معكم؟ <span>＋</span></summary>
-          <p>يمكنك التواصل مباشرة عبر واتساب على الرقم 01011744305.</p>
-        </details>
+        <div class="form-group">
+          <label for="productQuantity">اختار المنتج</label>
+          <select id="productQuantity" required>
+            <option value="1">1 كيلو — 450 جنيه</option>
+            <option value="2">2 كيلو — 850 جنيه</option>
+          </select>
+        </div>
 
-      </div>
+        <div class="form-group">
+          <label for="customerNotes">ملاحظات إضافية (اختياري)</label>
+          <textarea
+            id="customerNotes"
+            rows="3"
+            placeholder="أي تفاصيل تحب تضيفها..."
+          ></textarea>
+        </div>
+
+        <div class="order-summary">
+          <span>إجمالي المنتجات</span>
+          <strong id="orderTotal">450 جنيه</strong>
+        </div>
+
+        <button type="submit" class="submit-order">
+          إرسال الطلب <span>↗</span>
+        </button>
+
+        <p class="form-disclaimer">
+          سيتم فتح واتساب لإرسال بيانات طلبك وتأكيدها.
+        </p>
+      </form>
     </section>
 
   </main>
 
-  <!-- FOOTER -->
+  <!-- Footer -->
   <footer class="footer">
     <div class="footer-main">
-
-      <a class="brand footer-brand" href="#home">
+      <a href="#top" class="brand footer-brand">
         <span class="brand-mark">ز</span>
-        <span>
+        <span class="brand-name">
           <strong>زيتنا في دقيقنا</strong>
           <small>ZAYTNA FI DAQI'NA</small>
         </span>
       </a>
 
-      <p>زيت زيتون بكر طبيعي من أرض الفيروز إلى مائدتك.</p>
+      <p>من أرض الفيروز إلى مائدتك.</p>
 
-      <a class="footer-wa"
-        href="https://wa.me/201011744305"
-        target="_blank"
-        rel="noopener">
-        تواصل عبر واتساب ↗
-      </a>
+      <a href="#top" class="back-top">العودة للأعلى ↑</a>
     </div>
 
     <div class="footer-bottom">
-      <span>© <span id="year"></span> زيتنا في دقيقنا. جميع الحقوق محفوظة.</span>
-      <span>صُنع بعناية في مصر</span>
-      <span>01011744305</span>
+      <span>© 2026 زيتنا في دقيقنا</span>
+      <span>CRAFTED WITH CARE · MADE FOR YOUR TABLE</span>
     </div>
   </footer>
 
-  <a class="whatsapp-float"
-    href="https://wa.me/201011744305"
-    target="_blank"
-    rel="noopener"
-    aria-label="تواصل عبر واتساب">W</a>
-
-  <!-- CHECKOUT MODAL -->
-  <div class="modal" id="checkoutModal" aria-hidden="true">
-
-    <div class="modal-backdrop" data-close-checkout></div>
-
-    <section
-      class="checkout-panel"
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="checkoutTitle">
-
-      <button
-        class="modal-close"
-        type="button"
-        data-close-checkout
-        aria-label="إغلاق">×</button>
-
-      <div class="section-kicker">إتمام الطلب</div>
-
-      <h2 id="checkoutTitle">طلبك على بُعد خطوة.</h2>
-
-      <p class="checkout-intro">
-        اكتب بيانات التوصيل، وسنجهز لك رسالة طلب واضحة لإرسالها عبر واتساب.
-      </p>
-
-      <form id="checkoutForm">
-
-        <div class="form-grid">
-
-          <label>
-            الاسم بالكامل
-            <input
-              name="customerName"
-              autocomplete="name"
-              required
-              maxlength="80"
-              placeholder="اكتب اسمك">
-          </label>
-
-          <label>
-            رقم الموبايل
-            <input
-              name="customerPhone"
-              type="tel"
-              inputmode="numeric"
-              autocomplete="tel"
-              required
-              pattern="01[0-2,5][0-9]{8}"
-              placeholder="01xxxxxxxxx">
-          </label>
-
-          <label>
-            المحافظة
-            <input
-              name="governorate"
-              required
-              placeholder="مثال: شمال سيناء">
-          </label>
-
-          <label>
-            المدينة / المركز
-            <input
-              name="city"
-              required
-              placeholder="المدينة أو المركز">
-          </label>
-
-          <label class="full">
-            العنوان بالتفصيل
-            <input
-              name="address"
-              required
-              maxlength="180"
-              placeholder="الشارع، رقم المنزل، وأقرب علامة مميزة">
-          </label>
-
-          <label>
-            العبوة
-            <select name="product" id="checkoutProduct">
-              <option value="one">1 كيلو — 450 جنيه</option>
-              <option value="two">2 كيلو — 850 جنيه بدلًا من 900</option>
-            </select>
-          </label>
-
-          <label>
-            عدد العبوات
-            <input
-              name="quantity"
-              id="quantity"
-              type="number"
-              min="1"
-              max="20"
-              value="1"
-              required>
-          </label>
-
-          <label class="full">
-            ملاحظات إضافية <small>(اختياري)</small>
-            <textarea
-              name="notes"
-              rows="2"
-              maxlength="250"
-              placeholder="أي تفاصيل تساعد في التوصيل"></textarea>
-          </label>
-
-        </div>
-
-        <div class="order-total">
-          <span>إجمالي الطلب</span>
-          <strong id="totalPrice">450 جنيه</strong>
-        </div>
-
-        <button class="button button-gold submit-order" type="submit">
-          إرسال الطلب عبر واتساب <span>↙</span>
-        </button>
-
-        <p class="privacy-note">
-          بالضغط على الزر ستفتح واتساب برسالة جاهزة.
-          يجب الضغط على «إرسال» داخل واتساب حتى يصل الطلب إلينا.
-        </p>
-
-        <p class="form-error" id="formError" role="alert"></p>
-
-      </form>
-    </section>
+  <!-- Confirmation -->
+  <div class="success-overlay" id="successOverlay" aria-hidden="true">
+    <div class="success-box">
+      <div class="success-symbol">✓</div>
+      <span class="section-kicker">ORDER RECEIVED</span>
+      <h2>شكراً لثقتك!</h2>
+      <p>تم تجهيز طلبك. أرسل الرسالة عبر واتساب حتى يصل إلينا طلبك ونتمكن من تأكيده.</p>
+      <button id="closeSuccess" class="primary-btn">العودة للموقع</button>
+    </div>
   </div>
 
-  <script src="script.js"></script>
-
-</body>
-</html>
-
-    <div class="modal-backdrop" data-close-checkout></div>
-    <section class="checkout-panel" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle">
-      <button class="modal-close" type="button" data-close-checkout aria-label="إغلاق">×</button>
-      <div class="section-kicker">إتمام الطلب</div><h2 id="checkoutTitle">طلبك على بُعد خطوة.</h2>
-      <p class="checkout-intro">اكتب بيانات التوصيل، وسنجهز لك رسالة طلب واضحة لإرسالها عبر واتساب.</p>
-      <form id="checkoutForm">
-        <div class="form-grid">
-          <label>الاسم بالكامل<input name="customerName" autocomplete="name" required maxlength="80" placeholder="اكتب اسمك"></label>
-          <label>رقم الموبايل<input name="customerPhone" type="tel" inputmode="numeric" autocomplete="tel" required pattern="(01)[0-2,5][0-9]{8}" placeholder="01xxxxxxxxx"></label>
-          <label>المحافظة<input name="governorate" required placeholder="مثال: شمال سيناء"></label>
-          <label>المدينة / المركز<input name="city" required placeholder="المدينة أو المركز"></label>
-          <label class="full">العنوان بالتفصيل<input name="address" required maxlength="180" placeholder="الشارع، رقم المنزل، وأقرب علامة مميزة"></label>
-          <label>العبوة<select name="product" id="checkoutProduct"><option value="one">1 كيلو — 450 جنيه</option><option value="two">2 كيلو — 850 جنيه بدلًا من 900</option></select></label>
-          <label>عدد العبوات<input name="quantity" id="quantity" type="number" min="1" max="20" value="1" required></label>
-          <label class="full">ملاحظات إضافية <small>(اختياري)</small><textarea name="notes" rows="2" maxlength="250" placeholder="أي تفاصيل تساعد في التوصيل"></textarea></label>
-        </div>
-        <div class="order-total"><span>إجمالي الطلب</span><strong id="totalPrice">450 جنيه</strong></div>
-        <button class="button button-gold submit-order" type="submit">إرسال الطلب عبر واتساب <span>↙</span></button>
-        <p class="privacy-note">بالضغط على الزر ستفتح واتساب برسالة جاهزة. يجب الضغط على «إرسال» داخل واتساب حتى يصل الطلب إلينا.</p>
-        <p class="form-error" id="formError" role="alert"></p>
-      </form>
-    </section>
-  </div>
   <script src="script.js"></script>
 </body>
 </html>
