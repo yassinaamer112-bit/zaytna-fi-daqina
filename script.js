@@ -1,90 +1,149 @@
-(() => {
-  "use strict";
-  const STORE_PHONE = "201011744305";
-  const prices = { one: 450, two: 850 };
-  const productNames = { one: "عبوة 1 كيلو", two: "عرض 2 كيلو" };
-  const modal = document.getElementById("checkoutModal");
-  const form = document.getElementById("checkoutForm");
-  const productSelect = document.getElementById("checkoutProduct");
-  const quantityInput = document.getElementById("quantity");
-  const totalPrice = document.getElementById("totalPrice");
-  const errorBox = document.getElementById("formError");
+document.addEventListener("DOMContentLoaded", () => {
 
+  // WhatsApp business number
+  const WHATSAPP_NUMBER = "201011744305";
+
+  // Elements
+  const orderForm = document.getElementById("orderForm");
+  const quantitySelect = document.getElementById("productQuantity");
+  const orderTotal = document.getElementById("orderTotal");
+  const successOverlay = document.getElementById("successOverlay");
+  const closeSuccess = document.getElementById("closeSuccess");
+  const menuToggle = document.getElementById("menuToggle");
+  const navLinks = document.querySelector(".nav-links");
+
+  // Product prices
+  const prices = {
+    1: 450,
+    2: 850
+  };
+
+  // Update total price
   function updateTotal() {
-    const key = productSelect.value;
-    const quantity = Math.max(1, Math.min(20, Number(quantityInput.value) || 1));
-    totalPrice.textContent = `${(prices[key] * quantity).toLocaleString("ar-EG")} جنيه`;
-  }
-  function openCheckout(key = "one") {
-    productSelect.value = prices[key] ? key : "one";
-    quantityInput.value = "1";
-    errorBox.textContent = "";
-    updateTotal();
-    modal.classList.add("open");
-    modal.setAttribute("aria-hidden", "false");
-    document.body.classList.add("modal-open");
-    setTimeout(() => form.elements.customerName.focus(), 80);
-  }
-  function closeCheckout() {
-    modal.classList.remove("open");
-    modal.setAttribute("aria-hidden", "true");
-    document.body.classList.remove("modal-open");
-  }
-  document.querySelectorAll("[data-open-checkout]").forEach(button => {
-    button.addEventListener("click", () => openCheckout(button.dataset.product || "one"));
-  });
-  document.querySelectorAll("[data-close-checkout]").forEach(button => button.addEventListener("click", closeCheckout));
-  document.addEventListener("keydown", event => { if (event.key === "Escape" && modal.classList.contains("open")) closeCheckout(); });
-  productSelect.addEventListener("change", updateTotal);
-  quantityInput.addEventListener("input", updateTotal);
+    const quantity = quantitySelect.value;
+    const total = prices[quantity];
 
-  form.addEventListener("submit", event => {
+    orderTotal.textContent = `${total.toLocaleString("en-US")} جنيه`;
+  }
+
+  quantitySelect.addEventListener("change", updateTotal);
+
+  // Product buttons
+  document.querySelectorAll("[data-product]").forEach(button => {
+    button.addEventListener("click", () => {
+      const product = button.dataset.product;
+
+      quantitySelect.value = product;
+      updateTotal();
+
+      document.getElementById("order").scrollIntoView({
+        behavior: "smooth"
+      });
+    });
+  });
+
+  // Mobile navigation
+  menuToggle.addEventListener("click", () => {
+    navLinks.classList.toggle("open");
+
+    const isOpen = navLinks.classList.contains("open");
+    menuToggle.setAttribute("aria-expanded", String(isOpen));
+  });
+
+  // Close mobile navigation after clicking a link
+  navLinks.querySelectorAll("a").forEach(link => {
+    link.addEventListener("click", () => {
+      navLinks.classList.remove("open");
+      menuToggle.setAttribute("aria-expanded", "false");
+    });
+  });
+
+  // Show confirmation
+  function showSuccess() {
+    successOverlay.classList.add("show");
+    successOverlay.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+  }
+
+  // Close confirmation
+  function hideSuccess() {
+    successOverlay.classList.remove("show");
+    successOverlay.setAttribute("aria-hidden", "true");
+    document.body.style.overflow = "";
+  }
+
+  closeSuccess.addEventListener("click", hideSuccess);
+
+  successOverlay.addEventListener("click", event => {
+    if (event.target === successOverlay) {
+      hideSuccess();
+    }
+  });
+
+  // Submit order
+  orderForm.addEventListener("submit", event => {
     event.preventDefault();
-    errorBox.textContent = "";
-    if (!form.reportValidity()) return;
-    const data = new FormData(form);
-    const phone = String(data.get("customerPhone")).replace(/\s+/g, "");
-    if (!/^01[0125][0-9]{8}$/.test(phone)) {
-      errorBox.textContent = "من فضلك أدخل رقم موبايل مصري صحيح مكوّنًا من 11 رقمًا.";
-      form.elements.customerPhone.focus();
+
+    if (!orderForm.reportValidity()) return;
+
+    const name = document.getElementById("customerName").value.trim();
+    const phone = document.getElementById("customerPhone").value.trim();
+    const city = document.getElementById("customerCity").value.trim();
+    const address = document.getElementById("customerAddress").value.trim();
+    const notes = document.getElementById("customerNotes").value.trim();
+
+    const quantity = quantitySelect.value;
+    const total = prices[quantity];
+
+    // Validate Egyptian phone number
+    const normalizedPhone = phone.replace(/[\s\-()]/g, "");
+
+    if (!/^(01[0125]\d{8}|\+?20?1[0125]\d{8})$/.test(normalizedPhone)) {
+      alert("من فضلك اكتب رقم هاتف مصري صحيح.");
       return;
     }
-    const key = String(data.get("product"));
-    const quantity = Math.max(1, Math.min(20, Number(data.get("quantity")) || 1));
-    const unitPrice = prices[key];
-    const total = unitPrice * quantity;
-    const lines = [
-      "🫒 طلب جديد من متجر زيتنا في دقيقنا",
-      "— — — — — — — — —",
-      `الاسم: ${data.get("customerName")}`,
-      `موبايل العميل: ${phone}`,
-      `المنتج: ${productNames[key]}`,
-      `الكمية: ${quantity}`,
-      `سعر الوحدة: ${unitPrice} جنيه`,
-      `الإجمالي: ${total} جنيه`,
-      `المحافظة: ${data.get("governorate")}`,
-      `المدينة / المركز: ${data.get("city")}`,
-      `العنوان: ${data.get("address")}`,
-      `ملاحظات: ${data.get("notes") || "لا يوجد"}`,
-      "— — — — — — — — —",
-      "يرجى تأكيد الطلب وتفاصيل التوصيل."
-    ];
-    const whatsappUrl = `https://wa.me/${STORE_PHONE}?text=${encodeURIComponent(lines.join("\n"))}`;
-    window.open(whatsappUrl, "_blank", "noopener,noreferrer");
-    closeCheckout();
+
+    // Build WhatsApp message
+    const message = `
+🌿 *طلب جديد - زيتنا في دقيقنا*
+
+━━━━━━━━━━━━━━━━
+
+👤 *بيانات العميل*
+الاسم: ${name}
+رقم الهاتف: ${phone}
+
+📍 *عنوان التوصيل*
+المحافظة: ${city}
+العنوان: ${address}
+
+🫒 *تفاصيل الطلب*
+المنتج: زيت زيتون بكر
+الكمية: ${quantity} كيلو
+السعر الإجمالي: ${total} جنيه
+
+📝 *ملاحظات*
+${notes || "لا توجد ملاحظات"}
+
+━━━━━━━━━━━━━━━━
+شكراً لثقتكم في زيتنا في دقيقنا 🌿
+    `.trim();
+
+    const whatsappURL =
+      `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+
+    // Open WhatsApp
+    const whatsappWindow = window.open(whatsappURL, "_blank");
+
+    // Display confirmation
+    if (whatsappWindow) {
+      showSuccess();
+    } else {
+      window.location.href = whatsappURL;
+    }
   });
 
-  const toggle = document.querySelector(".menu-toggle");
-  const nav = document.querySelector(".nav");
-  toggle?.addEventListener("click", () => {
-    const opened = nav.classList.toggle("open");
-    toggle.setAttribute("aria-expanded", String(opened));
-    toggle.textContent = opened ? "×" : "☰";
-  });
-  nav?.querySelectorAll("a").forEach(link => link.addEventListener("click", () => {
-    nav.classList.remove("open");
-    toggle?.setAttribute("aria-expanded", "false");
-    if (toggle) toggle.textContent = "☰";
-  }));
-  document.getElementById("year").textContent = new Date().getFullYear();
-})();
+  // Initialize total
+  updateTotal();
+
+});
