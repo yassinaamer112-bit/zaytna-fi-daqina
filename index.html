@@ -3,209 +3,261 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f7f5ed">
 
-  <meta name="description" content="زيتنا في دقيقنا - زيت زيتون بكر من أرض الفيروز إلى مائدتك.">
+  <title>زيتنا في دقيقنا | زيت زيتون بكر</title>
 
-  <title>زيتنا في دقيقنا | من أرض الفيروز إلى مائدتك</title>
+  <meta name="description" content="زيت زيتون بكر طبيعي من أرض الفيروز إلى مائدتك.">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-  <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="styles.css">
 </head>
 
 <body>
 
-  <!-- الشريط العلوي -->
+  <!-- Announcement -->
   <div class="announcement">
-    🌿 زيتنا الطبيعي... جودة تبدأ من الأرض وتصل إلى بيتك
+    <span class="announcement-dot"></span>
+    زيت زيتون بكر طبيعي — من أرض الفيروز إلى مائدتك
   </div>
 
-  <!-- القائمة الرئيسية -->
-  <header class="navbar" id="top">
-
-    <a href="#top" class="brand">
-      <span>🫒</span>
-      <span>زيتنا في دقيقنا</span>
+  <!-- Navbar -->
+  <header class="navbar">
+    <a href="#home" class="brand">
+      <span class="brand-mark">ز</span>
+      <span class="brand-name">زيتنا في دقيقنا</span>
     </a>
 
-    <button id="menuToggle" aria-label="فتح القائمة" aria-expanded="false">
-      ☰
-    </button>
-
     <nav class="nav-links">
-      <a href="#top">الرئيسية</a>
+      <a href="#home">الرئيسية</a>
       <a href="#story">حكايتنا</a>
       <a href="#products">منتجاتنا</a>
-      <a href="#quality">جودتنا</a>
-      <a href="#order">اطلب الآن</a>
+      <a href="#quality">الجودة</a>
+      <a href="#order" class="nav-cta">اطلب الآن</a>
     </nav>
 
+    <button class="menu-toggle" id="menuToggle"
+      type="button" aria-label="فتح القائمة" aria-expanded="false">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
   </header>
 
-
-  <!-- الواجهة الرئيسية -->
   <main>
 
-    <section class="hero">
+    <!-- Hero -->
+    <section class="hero" id="home">
 
       <div class="hero-content">
-
-        <span>من أرض الفيروز إلى مائدتك</span>
+        <div class="eyebrow">
+          <span class="eyebrow-line"></span>
+          جودة من الطبيعة
+        </div>
 
         <h1>
-          حكاية جودة<br>
-          تبدأ من الأرض
+          من أرض الفيروز
+          <br>
+          <span>إلى مائدتك</span>
         </h1>
 
-        <p>
-          نقدم لك زيت زيتون بكر بعناية واهتمام،
-          ليكون جزءًا من تفاصيل يومك ومائدتك.
-          جودة طبيعية تستحق أن تصل إلى بيتك.
+        <p class="hero-description">
+          اكتشف مذاق زيت الزيتون البكر الطبيعي،
+          بعناية وجودة تجعل كل قطرة حكاية من الطبيعة.
         </p>
 
-        <a href="#products">
-          اكتشف منتجاتنا
-        </a>
+        <div class="hero-actions">
+          <a href="#products" class="primary-btn">اكتشف منتجاتنا</a>
+          <a href="#story" class="text-link">تعرف على حكايتنا</a>
+        </div>
 
+        <div class="hero-bottom">
+          <div class="hero-note">
+            <span class="note-icon">✦</span>
+            <span>اختيار طبيعي لمائدتك</span>
+          </div>
+
+          <span class="hero-index">01 / 04</span>
+        </div>
       </div>
 
       <div class="hero-visual">
         <img
           src="https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?auto=format&fit=crop&w=1200&q=85"
           alt="زيت زيتون طبيعي"
+          class="hero-image"
         >
+
+        <div class="hero-image-overlay"></div>
+
+        <div class="hero-image-caption">
+          <span>PURE NATURE</span>
+          <span>زيت زيتون بكر</span>
+        </div>
+
+        <div class="floating-label">
+          <span class="label-star">✦</span>
+          <span>من الطبيعة بكل حب</span>
+        </div>
+
+        <span class="hero-side-text">ZAYTNA FI DAQINA</span>
       </div>
 
     </section>
 
-
-    <!-- مميزات مختصرة -->
+    <!-- Intro Strip -->
     <section class="intro-strip">
-
-      <div>🫒 زيت زيتون بكر</div>
-
-      <div>🌿 عناية بالجودة</div>
-
-      <div>📦 طلب سهل ومباشر</div>
-
-      <div>🏡 يصل إلى باب بيتك</div>
-
-    </section>
-
-
-    <!-- حكايتنا -->
-    <section class="story" id="story">
-
-      <div class="story-content">
-
-        <span>حكايتنا</span>
-
-        <h2>
-          من خير الأرض،<br>
-          إلى قلب بيتك.
-        </h2>
-
-        <p>
-          في زيتنا في دقيقنا نؤمن أن المنتجات الطبيعية
-          تستحق عناية خاصة، وأن الجودة تبدأ من الاهتمام
-          بكل تفصيلة.
-        </p>
-
-        <p>
-          هدفنا أن نقدم تجربة شراء بسيطة ومنتجًا
-          نعتز بتقديمه لكل بيت.
-        </p>
-
+      <div>
+        <span class="intro-number">01</span>
+        <span>الطبيعة في كل قطرة</span>
       </div>
+
+      <div class="intro-decoration">✳</div>
 
       <div>
+        <span class="intro-number">02</span>
+        <span>اختيار يليق بمائدتك</span>
+      </div>
+
+      <div class="intro-decoration">✳</div>
+
+      <div>
+        <span class="intro-number">03</span>
+        <span>جودة تستحق الثقة</span>
+      </div>
+    </section>
+
+    <!-- Story -->
+    <section class="story section-padding" id="story">
+
+      <div class="story-image-wrap">
         <img
           src="https://images.unsplash.com/photo-1471193945509-9ad0617afabf?auto=format&fit=crop&w=1000&q=85"
-          alt="ثمار الزيتون والطبيعة"
+          alt="الطبيعة والزراعة"
         >
+
+        <div class="image-stamp">
+          <span>من أرض</span>
+          <strong>الفيروز</strong>
+        </div>
+      </div>
+
+      <div class="story-content">
+        <span class="section-kicker">حكايتنا</span>
+
+        <h2>
+          الطبيعة ليست مجرد مصدر،
+          <span>بل هي أصل الحكاية.</span>
+        </h2>
+
+        <p>
+          في زيتنا في دقيقنا نؤمن أن الأشياء الطبيعية تحمل
+          قيمة مختلفة. لذلك نقدم لك زيت زيتون بكر
+          ليكون جزءًا من تفاصيل يومك ومائدتك.
+        </p>
+
+        <a href="#products" class="underlined-link">
+          اكتشف منتجاتنا
+        </a>
       </div>
 
     </section>
 
-
-    <!-- صورة فاصلة -->
+    <!-- Visual Banner -->
     <section class="visual-banner">
 
-      <div>
-        <h2>
-          الطبيعة في أبسط صورها<br>
-          والجودة في كل تفصيلة
-        </h2>
+      <img
+        src="https://images.unsplash.com/photo-1515586000433-45406d8e6662?auto=format&fit=crop&w=1600&q=85"
+        alt="زيت الزيتون والطبيعة"
+      >
+
+      <div class="visual-banner-content">
+        <span>THE TASTE OF NATURE</span>
+        <h2>البساطة في أجمل صورها</h2>
+        <p>طبيعة، جودة، ومذاق أصيل.</p>
+      </div>
+
+      <div class="banner-bottom">
+        <span>زيتنا في دقيقنا</span>
+        <span>من أرض الفيروز إلى مائدتك</span>
       </div>
 
     </section>
 
+    <!-- Products -->
+    <section class="products section-padding" id="products">
 
-    <!-- المنتجات -->
-    <section class="products" id="products">
+      <div class="section-heading">
+        <div>
+          <span class="section-kicker">اختياراتنا</span>
+          <h2>منتجاتنا</h2>
+          <p>اختر الكمية المناسبة لك.</p>
+        </div>
 
-      <span>اختياراتنا</span>
+        <span class="collection-number">COLLECTION / 01</span>
+      </div>
 
-      <h2>اختر الكمية المناسبة لك</h2>
+      <div class="product-grid">
 
-      <p>
-        زيت زيتون بكر، متوفر بالكميات التالية:
-      </p>
-
-      <div class="products-grid">
-
-        <!-- منتج كيلو واحد -->
+        <!-- Product 1 -->
         <article class="product-card">
 
-          <img
-            src="https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?auto=format&fit=crop&w=900&q=85"
-            alt="زيت زيتون - كيلو واحد"
-          >
+          <div class="product-image">
+            <img
+              src="https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?auto=format&fit=crop&w=900&q=85"
+              alt="زيت زيتون بكر"
+            >
 
-          <div>
+            <span class="product-tag">اختيارنا</span>
+            <span class="product-index">01</span>
+          </div>
+
+          <div class="product-info">
+            <span class="product-type">زيت زيتون بكر</span>
 
             <h3>عبوة 1 كيلو</h3>
 
-            <p>
-              اختيار مناسب للاستخدام اليومي.
-            </p>
+            <div class="product-price">
+              <strong>450</strong>
+              <span>جنيه</span>
+            </div>
 
-            <strong>450 جنيه</strong>
-
-            <button type="button" data-product="1">
-              اطلب كيلو واحد
+            <button class="product-button" type="button" data-product="1">
+              اطلب هذا المنتج
             </button>
-
           </div>
 
         </article>
 
-
-        <!-- منتج 2 كيلو -->
+        <!-- Product 2 -->
         <article class="product-card">
 
-          <img
-            src="https://images.unsplash.com/photo-1515586000433-45406d8e6662?auto=format&fit=crop&w=900&q=85"
-            alt="زيت زيتون - 2 كيلو"
-          >
+          <div class="product-image">
+            <img
+              src="https://images.unsplash.com/photo-1547595628-c61a29f496f0?auto=format&fit=crop&w=900&q=85"
+              alt="زيت زيتون طبيعي"
+            >
 
-          <div>
+            <span class="product-tag offer-tag">عرض مميز</span>
+            <span class="product-index">02</span>
+          </div>
+
+          <div class="product-info">
+            <span class="product-type">زيت زيتون بكر</span>
 
             <h3>عبوة 2 كيلو</h3>
 
-            <p>
-              عرض الكمية الأكبر بسعر مميز.
-            </p>
+            <div class="product-price">
+              <strong>850</strong>
+              <span>جنيه</span>
+            </div>
 
-            <strong>850 جنيه</strong>
-
-            <button type="button" data-product="2">
-              اطلب 2 كيلو
+            <button class="product-button" type="button" data-product="2">
+              اطلب هذا المنتج
             </button>
-
           </div>
 
         </article>
@@ -214,180 +266,173 @@
 
     </section>
 
-
-    <!-- الجودة -->
+    <!-- Quality -->
     <section class="quality-section" id="quality">
 
-      <div>
-
-        <span>اهتمامنا بالجودة</span>
-
-        <h2>
-          الجودة ليست مجرد كلمة
-        </h2>
-
-        <p>
-          نحرص على تقديم تجربة واضحة وبسيطة،
-          بداية من اختيار المنتج وحتى إتمام الطلب.
-        </p>
-
-        <ul>
-
-          <li>زيت زيتون بكر.</li>
-
-          <li>تفاصيل وأسعار واضحة.</li>
-
-          <li>سهولة اختيار الكمية.</li>
-
-          <li>إرسال الطلب مباشرة عبر واتساب.</li>
-
-        </ul>
-
+      <div class="quality-image">
+        <img
+          src="https://images.unsplash.com/photo-1501004318641-b39e6451bec6?auto=format&fit=crop&w=1100&q=85"
+          alt="الطبيعة الخضراء"
+        >
       </div>
 
-      <div>
+      <div class="quality-content">
+        <span class="section-kicker">الجودة والطبيعة</span>
 
-        <img
-          src="https://images.unsplash.com/photo-1504545102780-26774c1bb073?auto=format&fit=crop&w=1000&q=85"
-          alt="الزيتون والطبيعة"
-        >
+        <h2>لأن التفاصيل الصغيرة تصنع الفرق</h2>
 
+        <p>
+          نؤمن أن اختيار المنتج الجيد يبدأ من الاهتمام
+          بالتفاصيل، وأن الجودة هي أساس الثقة.
+        </p>
+
+        <div class="quality-points">
+
+          <div class="quality-point">
+            <span>✦</span>
+            <div>
+              <h3>زيت زيتون بكر</h3>
+              <p>اختيار طبيعي لمائدتك.</p>
+            </div>
+          </div>
+
+          <div class="quality-point">
+            <span>✦</span>
+            <div>
+              <h3>اهتمام بالتفاصيل</h3>
+              <p>نحرص على تقديم تجربة مميزة.</p>
+            </div>
+          </div>
+
+          <div class="quality-point">
+            <span>✦</span>
+            <div>
+              <h3>سهولة الطلب</h3>
+              <p>اطلب الكمية التي تناسب احتياجاتك.</p>
+            </div>
+          </div>
+
+        </div>
       </div>
 
     </section>
 
+    <!-- Order -->
+    <section class="order-section section-padding" id="order">
 
-    <!-- نموذج الطلب -->
-    <section class="order-section" id="order">
+      <div class="order-intro">
+        <span class="section-kicker">خطوتك التالية</span>
 
-      <span>خطوة واحدة تفصلك عن طلبك</span>
+        <h2>اطلب زيتك الآن</h2>
 
-      <h2>اطلب زيتنا الآن</h2>
+        <p>
+          املأ بياناتك وحدد الكمية المطلوبة،
+          وسيتم تجهيز رسالة طلبك على واتساب.
+        </p>
 
-      <p>
-        اكتب بياناتك واختر الكمية، وسنجهز لك رسالة طلبك على واتساب.
-      </p>
+        <div class="order-side-note">
+          <span>✦</span>
+          <span>زيتنا في دقيقنا</span>
+        </div>
+      </div>
 
       <form class="order-form" id="orderForm">
 
-        <!-- الاسم -->
-        <label for="customerName">
-          الاسم بالكامل
-        </label>
+        <div class="form-heading">
+          <span>01 — بيانات الطلب</span>
+          <h3>بيانات التوصيل</h3>
+        </div>
 
-        <input
-          type="text"
-          id="customerName"
-          placeholder="اكتب اسمك بالكامل"
-          autocomplete="name"
-          required
-        >
+        <div class="form-group">
+          <label for="customerName">الاسم بالكامل</label>
+          <input
+            type="text"
+            id="customerName"
+            placeholder="اكتب اسمك بالكامل"
+            required
+          >
+        </div>
 
+        <div class="form-row">
 
-        <!-- الهاتف -->
-        <label for="customerPhone">
-          رقم الهاتف
-        </label>
+          <div class="form-group">
+            <label for="customerPhone">رقم الهاتف</label>
+            <input
+              type="tel"
+              id="customerPhone"
+              placeholder="01xxxxxxxxx"
+              required
+            >
+          </div>
 
-        <input
-          type="tel"
-          id="customerPhone"
-          placeholder="01xxxxxxxxx"
-          autocomplete="tel"
-          required
-        >
+          <div class="form-group">
+            <label for="customerCity">المحافظة</label>
+            <input
+              type="text"
+              id="customerCity"
+              placeholder="اكتب المحافظة"
+              required
+            >
+          </div>
 
+        </div>
 
-        <!-- المحافظة -->
-        <label for="customerCity">
-          المحافظة
-        </label>
+        <div class="form-group">
+          <label for="customerAddress">العنوان بالتفصيل</label>
+          <input
+            type="text"
+            id="customerAddress"
+            placeholder="المنطقة والشارع ورقم المنزل"
+            required
+          >
+        </div>
 
-        <input
-          type="text"
-          id="customerCity"
-          placeholder="اكتب اسم المحافظة"
-          required
-        >
+        <!-- اختيار المنتج والكمية -->
+        <div class="form-group">
+          <label for="productQuantity">اختار المنتج</label>
 
+          <select id="productQuantity" required>
+            <option value="1">1 كيلو — 450 جنيه</option>
+            <option value="2">2 كيلو — 850 جنيه</option>
+            <option value="custom">أكثر من 2 كيلو — حدد الكمية</option>
+          </select>
+        </div>
 
-        <!-- العنوان -->
-        <label for="customerAddress">
-          العنوان بالتفصيل
-        </label>
-
-        <textarea
-          id="customerAddress"
-          placeholder="اكتب عنوان التوصيل بالتفصيل"
-          required
-        ></textarea>
-
-
-        <!-- اختيار الكمية -->
-        <label for="productQuantity">
-          اختر الكمية
-        </label>
-
-        <select id="productQuantity" required>
-
-          <option value="1">
-            1 كيلو - 450 جنيه
-          </option>
-
-          <option value="2">
-            2 كيلو - 850 جنيه
-          </option>
-
-          <option value="custom">
-            أكثر من 2 كيلو - اختر العدد
-          </option>
-
-        </select>
-
-
-        <!-- كمية مفتوحة -->
-        <div id="customQuantityBox" style="display: none;">
-
-          <label for="customQuantity">
-            اكتب عدد الكيلوهات
-          </label>
+        <!-- الكمية الإضافية -->
+        <div class="form-group" id="customQuantityBox" style="display: none;">
+          <label for="customQuantity">عدد الكيلوهات المطلوبة</label>
 
           <input
             type="number"
             id="customQuantity"
             min="3"
             step="1"
-            placeholder="مثلاً 3 أو 4 أو 5"
+            placeholder="اكتب العدد، مثال: 3 أو 4 أو 5"
           >
-
         </div>
 
+        <div class="form-group">
+          <label for="customerNotes">ملاحظات إضافية (اختياري)</label>
+          <textarea
+            id="customerNotes"
+            rows="3"
+            placeholder="أي تفاصيل إضافية..."
+          ></textarea>
+        </div>
 
-        <!-- الإجمالي -->
-        <label>
-          إجمالي الطلب
-        </label>
+        <div class="order-summary">
+          <span>إجمالي المنتجات</span>
+          <strong id="orderTotal">450 جنيه</strong>
+        </div>
 
-        <strong id="orderTotal">
-          450 جنيه
-        </strong>
-
-
-        <!-- الملاحظات -->
-        <label for="customerNotes">
-          ملاحظات إضافية (اختياري)
-        </label>
-
-        <textarea
-          id="customerNotes"
-          placeholder="أي تفاصيل إضافية تريد إخبارنا بها..."
-        ></textarea>
-
-
-        <!-- إرسال -->
-        <button type="submit">
-          إرسال الطلب عبر واتساب
+        <button type="submit" class="submit-order">
+          تأكيد الطلب عبر واتساب
         </button>
+
+        <p class="form-disclaimer">
+          سيتم فتح واتساب برسالة تحتوي على تفاصيل طلبك،
+          ويمكنك مراجعتها وإرسالها.
+        </p>
 
       </form>
 
@@ -395,55 +440,47 @@
 
   </main>
 
+  <!-- Footer -->
+  <footer class="footer">
 
-  <!-- رسالة التأكيد -->
-  <div
-    class="success-overlay"
-    id="successOverlay"
-    aria-hidden="true"
-  >
+    <div class="footer-main">
 
-    <div>
+      <div class="footer-brand">
+        <span class="brand-mark">ز</span>
+        <h2>زيتنا في دقيقنا</h2>
+        <p>من أرض الفيروز إلى مائدتك</p>
+      </div>
 
-      <h2>تم تجهيز طلبك 🌿</h2>
-
-      <p>
-        تم فتح واتساب برسالة تحتوي على بيانات طلبك.
-        اضغط إرسال داخل واتساب لإتمام إرسال الطلب.
-      </p>
-
-      <button type="button" id="closeSuccess">
-        حسناً
-      </button>
+      <a href="#home" class="back-top">العودة للأعلى ↑</a>
 
     </div>
 
-  </div>
-
-
-  <!-- نهاية الموقع -->
-  <footer class="footer">
-
-    <h3>زيتنا في دقيقنا</h3>
-
-    <p>
-      من أرض الفيروز إلى مائدتك
-    </p>
-
-    <p>
-      زيت زيتون بكر بعناية وجودة.
-    </p>
-
     <div class="footer-bottom">
-
-      جميع الحقوق محفوظة © زيتنا في دقيقنا
-
+      <span>© 2026 زيتنا في دقيقنا</span>
+      <span>صُنع بكل اهتمام</span>
     </div>
 
   </footer>
 
+  <!-- Success Overlay -->
+  <div class="success-overlay" id="successOverlay" aria-hidden="true">
 
-  <!-- JavaScript -->
+    <div class="success-box">
+      <div class="success-symbol">✓</div>
+
+      <h2>تم تجهيز طلبك</h2>
+
+      <p>
+        راجع تفاصيل الطلب في واتساب واضغط إرسال لإتمام الطلب.
+      </p>
+
+      <button class="primary-btn" id="closeSuccess" type="button">
+        إغلاق
+      </button>
+    </div>
+
+  </div>
+
   <script src="script.js"></script>
 
 </body>
